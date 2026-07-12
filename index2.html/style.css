@@ -1,0 +1,103 @@
+/* 全体を囲む箱の大きさ */
+.container {
+  position: relative;
+  width: 960px;  /* 画像の実際の横幅に合わせて調整してください */
+  height: 540px; /* 画像の実際の縦幅に合わせて調整してください */
+  margin: 0 auto;
+}
+/* 背景画像 */
+.bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1; /* 重なり順：1（一番奥） */
+}
+
+.foo {
+  position: absolute;
+  width: 70px; /* 必要に応じてサイズ調整してください */
+  transition: all 0.8s ease-out;
+  cursor: pointer;
+  z-index: 2; /* 重なり順：2（背景より手前、黒い家より奥） */
+}
+
+.bg-front {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 3; /* 重なり順：3（青い奴より手前！） */
+  pointer-events: none; /* 👈これがないと、手前の画像のせいで青い奴がクリックできなくなります */
+}
+
+
+/* 1. 左上のメッセージボックス */
+.message-box {
+  position: absolute;
+  top: 20px;
+  left: 20px; /* 左側に寄せた位置 */
+  width: max-content; /* 文字の長さに合わせて箱の横幅をピッタリにします */
+  background-color: rgba(255, 255, 255, 0.6); /* 白の透明度 */
+  padding: 12.5px 20px; /* 箱が大きくなりすぎないよう余白をスマートに */
+  border-radius: 6px;
+  z-index: 10;
+}
+.message-box p {
+  color: #b32454; /* 濃いピンク・赤系の文字色 */
+  font-weight: bold;
+  margin: 8px 0;
+  font-family: sans-serif;
+  font-size: 25px;
+}
+/* 2. 蝶々の共通設定 */
+.bf {
+  position: absolute;
+  width: 70px; /* 蝶々のサイズ */
+  z-index: 15;
+  transition: all 0.8s ease-out; 
+  cursor: pointer;
+}
+
+ /* 各蝶々の位置と角度 */
+#bf1 {
+  top: 70%;  /* bottom: 15% くらいの場所 */
+  left: 15%;
+  transform: rotate(0deg);
+}
+#bf2 {
+  top: 65%;  /* bottom: 20% くらいの場所 */
+  left: 40%;
+  transform: rotate(5deg);
+}
+#bf3 {
+  top: 75%;  /* bottom: 10% くらいの場所 */
+  left: 62%;
+  transform: rotate(-5deg);
+}
+
+.foo {
+  position: absolute;
+  width: 45px; /* お手本の動画に合わせて少し小さめに調整 */
+  z-index: 2;  /* 👈ここが最重要！昼背景(1)より手前、黒い窓(3)より奥にすることで窓の向こう側になります */
+  transition: all 0.8s ease-out; 
+  cursor: pointer;
+}
+#foo1 { top: 280px; left: 500px; }
+#foo2 { top: 250px; left: 650px; }
+#foo3 { top: 300px; left: 760px; }
+#foo4 { top: 260px; left: 580px; }
+#foo5 { top: 240px; left: 700px; }
+
+
+
+
+
+
+
+
+
